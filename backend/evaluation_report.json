@@ -1,0 +1,73 @@
+{
+  "classifier_metrics": {
+    "dataset_size": 100,
+    "train_size": 70,
+    "test_size": 30,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        15,
+        0
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "bert_backend": "transformers (google/bert_uncased_L-2_H-128_A-2 local)"
+  },
+  "ablation_products_count": 10,
+  "weight_comparison": [
+    {
+      "label": "30% Review / 70% Ingredient (Proposed Phase-II)",
+      "review_weight": 0.3,
+      "ingredient_weight": 0.7,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "raw_threshold_accuracy": 1.0,
+      "raw_threshold_f1": 1.0,
+      "mean_pts": 64.66
+    },
+    {
+      "label": "35% Review / 65% Ingredient",
+      "review_weight": 0.35,
+      "ingredient_weight": 0.65,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "raw_threshold_accuracy": 1.0,
+      "raw_threshold_f1": 1.0,
+      "mean_pts": 64.74
+    },
+    {
+      "label": "40% Review / 60% Ingredient (Phase-I Baseline)",
+      "review_weight": 0.4,
+      "ingredient_weight": 0.6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "raw_threshold_accuracy": 1.0,
+      "raw_threshold_f1": 1.0,
+      "mean_pts": 64.81
+    },
+    {
+      "label": "50% Review / 50% Ingredient (Equal Weight)",
+      "review_weight": 0.5,
+      "ingredient_weight": 0.5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "raw_threshold_accuracy": 1.0,
+      "raw_threshold_f1": 1.0,
+      "mean_pts": 64.97
+    }
+  ]
+}

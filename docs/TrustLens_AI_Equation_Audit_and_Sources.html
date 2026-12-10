@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrustLens AI — Equation Audit, Proportion Fix &amp; Academic Sources</title>
+  <style>
+  @page {
+    size: A4;
+    margin: 13mm 14mm 13mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    font-size: 10pt;
+    line-height: 1.48;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-banner {
+    background: #065f46;
+    color: #ffffff;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .cover-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 16pt;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .cover-banner p {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #d1fae5;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 8.8pt;
+    color: #065f46;
+    margin-bottom: 16px;
+  }
+  h2 {
+    color: #065f46;
+    font-size: 12.5pt;
+    border-bottom: 2px solid #065f46;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #0f172a;
+    font-size: 10.5pt;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+  }
+  ul, ol {
+    margin: 4px 0 10px 18px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .eq-box {
+    background: #f8fafc;
+    border-left: 4px solid #065f46;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 9px 14px;
+    margin: 8px 0 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 10.8pt;
+    color: #0f172a;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+  }
+  .eq-box.bad {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+  }
+  .eq-box.good {
+    border-left-color: #059669;
+    background: #ecfdf5;
+  }
+  .eq-label {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .eq-box.bad .eq-label { color: #b91c1c; }
+  .eq-box.good .eq-label { color: #047857; }
+  .callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    padding: 9px 12px;
+    border-radius: 6px;
+    margin: 8px 0 12px 0;
+    font-size: 9.4pt;
+    page-break-inside: avoid;
+  }
+  .callout-blue {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    padding: 9px 12px;
+    border-radius: 6px;
+    margin: 8px 0 12px 0;
+    font-size: 9.4pt;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #065f46;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 8px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .viva-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .viva-q {
+    font-weight: 700;
+    color: #065f46;
+    margin-bottom: 4px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.88em;
+    margin: 0 2px;
+  }
+  .frac > span:first-child {
+    border-bottom: 1px solid #0f172a;
+    padding: 0 3px;
+  }
+  .frac > span:last-child {
+    padding: 0 3px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 8.8pt;
+  }
+  .footer-note {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8.2pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cover-banner">
+    <h1>TrustLens AI — Equation Audit, Weight Correction &amp; Academic Sources</h1>
+    <p>Technical Review &amp; Viva Reference Guide for Phase-I to Phase-II Transition</p>
+  </div>
+
+  <div class="meta-bar">
+    <span><strong>Project:</strong> TrustLens AI (Group No. 13)</span>
+    <span><strong>Department:</strong> CSE, College of Engineering Trikaripur</span>
+    <span><strong>Reference:</strong> Phase-I Report Sec. 3.4 &amp; Literature [1]–[11]</span>
+  </div>
+
+  <h2>1. Critical Audit of Phase-I Equations &amp; the 40/60 Proportion</h2>
+  <p>
+    In the Phase-I report (Section 3.4, pp. 14–15) and presentation (Slide 12), four equations and a 40/60 fusion ratio were proposed as starting placeholders. While the overall architecture is strong, a mathematical and logical audit reveals <strong>four concrete flaws</strong> that examiners will point out during evaluation unless corrected in Phase II.
+  </p>
+
+  <h3>1.1 Review Credibility (C<sub>i</sub>) and Review Trust Score (RTS)</h3>
+  <div class="eq-box bad">
+    <span class="eq-label">Phase-I Equations (3.1 &amp; 3.2) — Has Logic &amp; Integration Bugs</span>
+    C<sub>i</sub> = 100 &times; (0.25V + 0.25S + 0.20H + 0.15U + 0.15O)
+    &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    RTS = <span class="frac"><span>1</span><span>N</span></span> &Sigma;<sub>i=1..N</sub> C<sub>i</sub> &nbsp;(N &gt; 0)
+  </div>
+  <ul>
+    <li><strong>Bug 1 — Credibility &ne; Positive Product Quality:</strong> If 50 genuine verified buyers post 1-star reviews saying <em>"This burned my face!"</em>, their credibility factors (V, S, H, U, O) are high (C<sub>i</sub> &approx; 89), giving RTS = 89. If ISS = 85, the formula produces PTS = 86.6 &rarr; <strong>"Safe to Buy"</strong> even though real users reported severe reactions!</li>
+    <li><strong>Bug 2 — Missing BERT Classifier Score:</strong> Section 3.3.2 &amp; Fig. 3.1 specify a BERT + behavioural fake-review classifier, yet its authenticity probability P<sub>auth,i</sub> does not appear anywhere in Eq. (3.1).</li>
+    <li><strong>Bug 3 — Cold-Start Penalty &amp; N = 0 Gap:</strong> A legitimate new buyer has helpfulness H = 0 and history U = 0, capping their score at 65/100. Also, no rule handles N = 0 reviews.</li>
+  </ul>
+
+  <h3>1.2 Ingredient Safety Score (ISS)</h3>
+  <div class="eq-box bad">
+    <span class="eq-label">Phase-I Equation (3.3) — Mean Dilution Bug</span>
+    r&#772; = <span class="frac"><span>1</span><span>M</span></span> &Sigma;<sub>j=1..M</sub> r<sub>j</sub>
+    &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    ISS = 100 &times; (1 &minus; r&#772;), &nbsp; r<sub>j</sub> &isin; {0.0, 0.3, 0.7, 1.0}
+  </div>
+  <ul>
+    <li><strong>Bug 4 — Mean Dilution Problem:</strong> Consider a cream with <strong>19 harmless fillers</strong> (r<sub>j</sub> = 0.0) and <strong>1 critical toxin</strong> (r<sub>j</sub> = 1.0, e.g., Hydroquinone or Formaldehyde-releaser). Simple averaging gives r&#772; = 1/20 = 0.05 &rarr; <strong>ISS = 95/100</strong>! Adding safe fillers artificially masks dangerous chemicals.</li>
+    <li><strong>Bug 5 — Missing Unknown-Ingredient Coverage:</strong> Section 3.3.3 states <em>"Unknown or missing ingredients are never treated as safe"</em>, yet Eq. (3.3) only averages matched ingredients M without checking what percentage of the label was actually recognized.</li>
+  </ul>
+
+  <h3>1.3 Evidence Fusion Proportion: Why Static 40/60 Needs to Change</h3>
+  <div class="eq-box bad">
+    <span class="eq-label">Phase-I Equation (3.4) — Linear Compensation Problem</span>
+    PTS = 0.40 &times; RTS + 0.60 &times; ISS
+  </div>
+  <ul>
+    <li><strong>Safety vs. Hype Compensation:</strong> If a cream has dangerous chemicals (ISS = 20) but glowing reviews (RTS = 100), 0.40(100) + 0.60(20) = <strong>52 &rarr; "Buy with Caution"</strong> instead of <strong>"Not Recommended"</strong>.</li>
+    <li><strong>Fake-Review Scam Masking:</strong> If 90% of reviews are bots (RTS = 15) on a basic lotion (ISS = 90), 0.40(15) + 0.60(90) = <strong>60 &rarr; "Buy with Caution"</strong> instead of alerting the user about deceptive reviews.</li>
+    <li><strong>Sample-Size Blindness:</strong> A product with only 1 review (N = 1) still receives a full 40% weight in PTS.</li>
+  </ul>
+
+  <h2>2. Corrected Phase-II Mathematical Formulation</h2>
+  <p>The corrected equations below preserve all variables from your Phase-I design while fixing every logical and mathematical flaw:</p>
+
+  <div class="eq-box good">
+    <span class="eq-label">Corrected Eq (1) — BERT-Gated Review Credibility (C<sub>i</sub>)</span>
+    C<sub>i</sub> = 100 &times; P<sub>auth,i</sub> &times; (0.30V + 0.25S + 0.15H + 0.15U + 0.15O)
+  </div>
+  <p>Here <strong>P<sub>auth,i</sub> &isin; [0, 1]</strong> is the BERT + behavioural classifier's probability that review <em>i</em> is authentic (not spam/bot), and V weight is raised slightly to 0.30 (reducing H to 0.15) to reduce cold-start bias against new genuine buyers.</p>
+
+  <div class="eq-box good">
+    <span class="eq-label">Corrected Eq (2) — Credibility-Weighted Review Trust Score (RTS)</span>
+    RTS = <span class="frac"><span>&Sigma;<sub>i=1..N</sub> C<sub>i</sub> &middot; R<sub>norm,i</sub></span><span>&Sigma;<sub>i=1..N</sub> C<sub>i</sub></span></span>
+    &nbsp;&nbsp;&nbsp;(plus separate metric: Auth% = <span class="frac"><span>1</span><span>N</span></span> &Sigma; C<sub>i</sub>)
+  </div>
+  <p><strong>R<sub>norm,i</sub> &isin; [0, 100]</strong> combines the normalized star rating and review sentiment. Because C<sub>i</sub> is the weight, fake/suspicious reviews (low C<sub>i</sub>) are automatically suppressed, while genuine 1-star warnings properly pull RTS down.</p>
+
+  <div class="eq-box good">
+    <span class="eq-label">Corrected Eq (3) — Peak-Aware Ingredient Safety Score (ISS)</span>
+    r<sub>eff</sub> = 0.50 &middot; r&#772; + 0.50 &middot; r<sub>max</sub>, &nbsp;&nbsp;&nbsp;
+    ISS = 100 &times; (1 &minus; r<sub>eff</sub>), &nbsp;&nbsp;&nbsp;
+    Coverage = <span class="frac"><span>M<sub>matched</sub></span><span>M<sub>total</sub></span></span>
+  </div>
+  <p>Combining average risk <strong>r&#772;</strong> with worst-case peak risk <strong>r<sub>max</sub> = max<sub>j</sub>(r<sub>j</sub>)</strong> prevents safe fillers from hiding a critical chemical. If <code>M<sub>total</sub> = 0</code> or <code>Coverage &lt; 0.60</code>, the system returns <strong>INCOMPLETE</strong>.</p>
+
+  <div class="eq-box good">
+    <span class="eq-label">Corrected Eq (4) — Confidence-Adjusted 30/70 (or 35/65) Fusion + Overrides</span>
+    w<sub>R</sub> = 0.30 &times; min(1, <span class="frac"><span>N</span><span>10</span></span>), &nbsp;&nbsp;&nbsp;
+    w<sub>I</sub> = 1 &minus; w<sub>R</sub>, &nbsp;&nbsp;&nbsp;
+    PTS = w<sub>R</sub> &middot; RTS + w<sub>I</sub> &middot; ISS
+  </div>
+  <p>For health/skincare products, safety carries physical harm risk, so shifting the maximum steady-state ratio from <strong>40/60 &rarr; 30/70</strong> (or <strong>35/65</strong>) and scaling review weight by sample size N prevents 1–2 reviews from overpowering ingredient safety.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Edge-Case Scenario</th>
+        <th>Phase-I Result (Buggy)</th>
+        <th>Phase-II Corrected Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>19 safe ingredients (0.0) + 1 critical toxin (1.0)</strong>, RTS = 80</td>
+        <td>ISS = 95, PTS = 89 (Safe number, only saved by override)</td>
+        <td>r<sub>eff</sub> = 0.525 &rarr; <strong>ISS = 47.5</strong>, PTS = 57.3 + override &rarr; <strong>Not Recommended</strong></td>
+      </tr>
+      <tr>
+        <td><strong>50 genuine 1-star complaints</strong> (C<sub>i</sub> = 89, R<sub>norm</sub> = 15), ISS = 85</td>
+        <td>RTS = 89, PTS = 86.6 &rarr; <strong>Safe to Buy (Wrong!)</strong></td>
+        <td>RTS = 15, PTS = 64.0 + low-RTS alert &rarr; <strong>Buy with Caution / Warning</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Only 3 of 10 ingredients recognized</strong> (30% coverage)</td>
+        <td>Divides only by 3 matched &rarr; false high ISS</td>
+        <td>Coverage = 0.30 &lt; 0.60 &rarr; <strong>INCOMPLETE</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>3. Where Do These Equations Come From? (Sources for Viva!)</h2>
+
+  <div class="callout">
+    <strong>Crucial Honest Fact for Viva:</strong> The Phase-I equations (<code>0.25V + 0.25S + ...</code> and <code>0.40 RTS + 0.60 ISS</code>) are <strong>NOT copied verbatim from any single published paper</strong>. Your own Phase-I report explicitly states on pages 15 and 31: <em>"The 40/60 weights, the review credibility weights, the ingredient risk scale and the decision thresholds are proposed values that must be validated."</em>
+  </div>
+
+  <p>
+    In B.Tech projects, when no existing paper solves the combined problem (as shown in your Literature Gap, Section 2.10), researchers formulate <strong>domain-informed heuristic aggregation models</strong> derived from established mathematical methods and features proven in prior literature. Below is the exact academic lineage for every equation:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Equation / Component</th>
+        <th>Mathematical Framework (Source Theory)</th>
+        <th>Domain / Feature Justification (Your References)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Eq (1): Review Credibility C<sub>i</sub></strong><br>(V, S, H, U, O + P<sub>auth</sub>)</td>
+        <td><strong>Weighted Sum Model (WSM)</strong> / Multi-Criteria Decision Analysis (Fishburn, 1967; Triantaphyllou, 2000) normalized to [0, 100].</td>
+        <td>
+          &bull; <strong>Kim et al. [1] (IEEE Access 2025):</strong> Verified status, specificity/length, and helpfulness features in beauty reviews.<br>
+          &bull; <strong>Mohawesh et al. [2] (2023):</strong> Multi-view BERT fake-review probability + SHAP.<br>
+          &bull; <strong>Mughal et al. [3] (ACM TALLIP 2025):</strong> Reviewer behavioral history &amp; duplication/originality signals.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Eq (2): Review Trust Score RTS</strong><br>(Trust-weighted rating)</td>
+        <td><strong>Credibility-Weighted Arithmetic Mean</strong> (standard reputation &amp; spam-resistant aggregation in recommender systems).</td>
+        <td>Ensures deceptive reviews flagged by [2] &amp; [3] get near-zero weight C<sub>i</sub>, while genuine negative feedback lowers the product score.</td>
+      </tr>
+      <tr>
+        <td><strong>Eq (3): Ingredient Safety Score ISS</strong><br>(0.50 r&#772; + 0.50 r<sub>max</sub> + Coverage)</td>
+        <td><strong>Convex Combination of Mean &amp; Worst-Case (L<sub>&infin;</sub> Minimax) Risk</strong> — standard in safety-critical risk engineering to avoid dilution.</td>
+        <td>
+          &bull; <strong>EU CosIng [10] &amp; EC Reg. 1223/2009 [11]:</strong> Regulatory restricted/prohibited ingredient reference.<br>
+          &bull; <strong>Ambe et al. [4] (ExSERA 2026) &amp; Lee et al. [6] (SkinCast 2026):</strong> Substance sensitization risk grading.<br>
+          &bull; <strong>Wilm et al. [5] (Skin Doctor 2019):</strong> Reliability / applicability-domain coverage check (justifies <code>INCOMPLETE</code>).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Eq (4): Product Trust Score PTS</strong><br>(30/70 or 35/65 + Safety Override)</td>
+        <td><strong>Decision-Level Late Evidence Fusion</strong> + <strong>Non-Compensatory Safety Constraint</strong> (rule-based override).</td>
+        <td>Addresses Research Gap [Section 2.10]: unifies review trust [1–3] and ingredient safety [4–6] into one consumer decision score, prioritizing physical skin safety (65–70%) over subjective reviews (30–35%).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Ready-to-Speak Viva Answers (If Examiners Ask "Where is the Source?")</h2>
+
+  <div class="viva-card">
+    <div class="viva-q">Q1: "Where did you get the equation C<sub>i</sub> = 100 &times; (0.25V + 0.25S + 0.20H + 0.15U + 0.15O)?"</div>
+    <div>
+      <strong>Answer:</strong> "Sir/Ma'am, no single existing paper combines all five signals into one formula, so we formulated a <strong>Weighted Sum Multi-Criteria Decision Model (MCDA)</strong>. The five features themselves are directly grounded in our literature survey: <em>Verified purchase, Specificity, and Helpfulness</em> come from <strong>Kim et al. [1]</strong>, <em>Reviewer behavioural history and Originality</em> come from <strong>Mughal et al. [3]</strong>, and in Phase II we gate this score with our <strong>BERT authenticity probability</strong> based on <strong>Mohawesh et al. [2]</strong>. All weights sum to 1.0 as a normalized convex combination."
+    </div>
+  </div>
+
+  <div class="viva-card">
+    <div class="viva-q">Q2: "Who told you to use 40/60 (or 30/70) between Reviews and Ingredients? Why did you change it?"</div>
+    <div>
+      <strong>Answer:</strong> "In Phase I, 40/60 was explicitly listed as a proposed starting baseline requiring Phase-II validation. During mathematical testing, we found two issues: (1) skincare ingredient hazards can cause physical harm (skin sensitization), so safety should carry higher priority (~65–70%), and (2) when a product has very few reviews (e.g., N &lt; 10), giving reviews 40% weight is statistically unreliable. Therefore, we adopted a <strong>sample-confidence-adjusted 30/70 (or 35/65) fusion</strong> with hard safety-override rules, and we validate 30/70 vs. 35/65 vs. 40/60 experimentally using an ablation study on our test dataset."
+    </div>
+  </div>
+
+  <div class="viva-card">
+    <div class="viva-q">Q3: "How do you justify the Ingredient Safety Score formula (Mean + Max Risk)?"</div>
+    <div>
+      <strong>Answer:</strong> "We map ingredients to regulatory risk tiers (0.0 to 1.0) using the <strong>EU CosIng database [10]</strong> and <strong>EC Regulation 1223/2009 [11]</strong>. A pure arithmetic average suffers from 'dilution'—19 safe ingredients plus 1 banned toxin still averages to 95/100. By combining mean risk with maximum (worst-case) risk (0.50 r&#772; + 0.50 r<sub>max</sub>) and enforcing an applicability coverage check inspired by <strong>Wilm et al. (Skin Doctor) [5]</strong>, a single critical toxin immediately pulls the score down, and missing data outputs <code>INCOMPLETE</code> rather than false safety."
+    </div>
+  </div>
+
+  <div class="callout-blue">
+    <strong>Phase-II Validation Tip (How to Prove Weights in Evaluation):</strong> Run an experiment comparing weight pairs <code>(0.20/0.80, 0.30/0.70, 0.35/0.65, 0.40/0.60, 0.50/0.50)</code> on 30–50 labeled skincare products (safe products vs. products with known sensitizers or fake-review spikes) and report Precision, Recall, and F1-score in your Phase-II report. That completely eliminates any examiner objection!
+  </div>
+
+  <div class="footer-note">
+    TrustLens AI — Group 13 (Bharath KK, Dilkhas Basheer A, Fathima M, Jasim AG) &bull; Dept. of CSE, CET Trikaripur
+  </div>
+
+</body>
+</html>

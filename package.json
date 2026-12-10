@@ -1,0 +1,27 @@
+{
+  "name": "safelabel-ai",
+  "version": "1.0.0",
+  "description": "SafeLabel AI - Intelligent Product Ingredient Scanner & Toxicological Safety Analyzer (Final Year B.Tech Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ingredient-scanner",
+    "ai-safety",
+    "btech-project",
+    "toxicology",
+    "ocr",
+    "gemini-ai",
+    "inci"
+  ],
+  "author": "B.Tech Final Year Engineering Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

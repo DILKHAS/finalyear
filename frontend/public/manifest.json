@@ -1,0 +1,9 @@
+{
+  "short_name": "TrustLens AI",
+  "name": "TrustLens AI — Consumer Trust & Product Safety",
+  "start_url": "/",
+  "background_color": "#0b1120",
+  "theme_color": "#065f46",
+  "display": "standalone",
+  "orientation": "portrait"
+}

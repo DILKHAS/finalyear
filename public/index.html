@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TrustLens AI - Ingredient Scanner &amp; Health Safety Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Client-side OCR via Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- Mobile App Frame Shell -->
+  <div class="mobile-app-shell">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <div class="brand-logo-icon">TL</div>
+        <div>
+          <h1 class="brand-title">TrustLens AI</h1>
+          <p class="brand-tagline">Scan Ingredients &bull; Check Safety</p>
+        </div>
+      </div>
+      <div class="header-persona-pill" id="headerPersonaBtn" title="Change safety profile">
+        <i data-lucide="shield" style="width: 14px; height: 14px;"></i>
+        <span id="headerPersonaText">General</span>
+      </div>
+    </header>
+
+    <!-- Main Viewport Scrollable Area -->
+    <main class="app-viewport">
+
+      <!-- ================= 1. HOME TAB ================= -->
+      <section id="tabHome" class="tab-content active">
+        <!-- Hero Banner -->
+        <div class="hero-scan-card">
+          <h2 class="hero-scan-title">Scan Ingredients with AI</h2>
+          <p class="hero-scan-subtitle">Instantly analyze skincare, makeup, baby products, supplements, and food for toxic chemicals and allergens.</p>
+          <button class="hero-cta-btn" id="heroScanCta">
+            <i data-lucide="scan" style="width: 18px; height: 18px;"></i>
+            <span>Scan Product Now</span>
+          </button>
+        </div>
+
+        <!-- Category Selector -->
+        <h3 class="section-title">Explore Categories</h3>
+        <p class="section-desc">Tailored safety standards for every product type</p>
+        <div class="category-chips-row">
+          <div class="cat-chip active" data-cat="all">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>All Products</span>
+          </div>
+          <div class="cat-chip" data-cat="Skincare">
+            <i data-lucide="droplets" style="width: 14px; height: 14px;"></i>
+            <span>Skincare</span>
+          </div>
+          <div class="cat-chip" data-cat="Baby Care">
+            <i data-lucide="heart" style="width: 14px; height: 14px;"></i>
+            <span>Baby Care</span>
+          </div>
+          <div class="cat-chip" data-cat="Sunscreen">
+            <i data-lucide="sun" style="width: 14px; height: 14px;"></i>
+            <span>Sunscreens</span>
+          </div>
+          <div class="cat-chip" data-cat="Fitness Supplements">
+            <i data-lucide="activity" style="width: 14px; height: 14px;"></i>
+            <span>Supplements</span>
+          </div>
+        </div>
+
+        <!-- Instant Test Presets (Great for viva & presentations) -->
+        <h3 class="section-title">Quick Test Products</h3>
+        <p class="section-desc">Tap any product to immediately run full AI safety analysis</p>
+        <div class="presets-grid" id="presetsContainer">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Recent Scan History -->
+        <h3 class="section-title">Recent Scans</h3>
+        <div id="recentScansContainer">
+          <p style="font-size: 0.8rem; color: var(--slate-400); text-align: center; padding: 14px 0;">No scans yet. Start scanning to see history!</p>
+        </div>
+      </section>
+
+      <!-- ================= 2. SCANNER TAB ================= -->
+      <section id="tabScanner" class="tab-content">
+        <h2 class="section-title">Ingredient Scanner</h2>
+        <p class="section-desc">Point your camera at the ingredients list on packaging or upload a screenshot.</p>
+
+        <!-- Live Camera Viewfinder Box -->
+        <div class="scanner-viewport-box" id="scannerViewport">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <div class="scan-laser-line" id="scanLaser"></div>
+          <div class="scan-guide-box">
+            <div class="guide-corner-tl"></div>
+            <div class="guide-corner-br"></div>
+          </div>
+          <div class="scanner-placeholder-content" id="scannerPlaceholder">
+            <i data-lucide="camera" style="width: 48px; height: 48px; margin-bottom: 8px; opacity: 0.6;"></i>
+            <p style="font-size: 0.85rem; font-weight: 600;">Camera Viewfinder Inactive</p>
+            <p style="font-size: 0.72rem; opacity: 0.8;">Tap "Start Camera" or choose an image below</p>
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="scanner-actions-grid">
+          <button class="btn-scan-action btn-primary-action" id="btnToggleCamera">
+            <i data-lucide="video" style="width: 16px; height: 16px;"></i>
+            <span id="cameraBtnText">Start Camera</span>
+          </button>
+          <button class="btn-scan-action btn-secondary-action" id="btnCapturePhoto" disabled>
+            <i data-lucide="aperture" style="width: 16px; height: 16px;"></i>
+            <span>Capture Frame</span>
+          </button>
+        </div>
+
+        <!-- File Upload / Gallery -->
+        <div style="margin-bottom: 18px;">
+          <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+          <button class="btn-scan-action btn-secondary-action" id="btnUploadImage" style="width: 100%;">
+            <i data-lucide="image" style="width: 16px; height: 16px;"></i>
+            <span>Upload Photo / Screenshot</span>
+          </button>
+        </div>
+
+        <!-- Manual Paste Card -->
+        <div class="manual-input-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Or Paste Ingredient Text:</label>
+            <span style="font-size: 0.7rem; color: var(--slate-400);">Comma-separated</span>
+          </div>
+          <textarea id="manualIngredientsInput" class="ingredients-textarea" placeholder="e.g. Aqua, Glycerin, Niacinamide, Isopropyl Myristate, Fragrance, Methylparaben..."></textarea>
+          <button class="btn-scan-action btn-primary-action" id="btnAnalyzeManual" style="width: 100%;">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+            <span>Analyze Formulation</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 3. COMPARE TAB ================= -->
+      <section id="tabCompare" class="tab-content">
+        <h2 class="section-title">Product Duel &amp; Comparison</h2>
+        <p class="section-desc">Compare two products side by side to see which has cleaner, safer ingredients.</p>
+
+        <!-- Product A Selection -->
+        <div class="manual-input-card" style="margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--dark); margin-bottom: 6px;">Product A</h4>
+          <input type="text" id="compNameA" placeholder="Product A Name (e.g. CeraVe)" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; margin-bottom: 8px;">
+          <textarea id="compTextA" class="ingredients-textarea" style="height: 60px;" placeholder="Ingredients of Product A..."></textarea>
+        </div>
+
+        <!-- Product B Selection -->
+        <div class="manual-input-card" style="margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--dark); margin-bottom: 6px;">Product B</h4>
+          <input type="text" id="compNameB" placeholder="Product B Name (e.g. Chemical Sunscreen)" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; margin-bottom: 8px;">
+          <textarea id="compTextB" class="ingredients-textarea" style="height: 60px;" placeholder="Ingredients of Product B..."></textarea>
+        </div>
+
+        <button class="btn-scan-action btn-primary-action" id="btnRunComparison" style="width: 100%; margin-bottom: 18px;">
+          <i data-lucide="scale" style="width: 16px; height: 16px;"></i>
+          <span>Compare Formulations</span>
+        </button>
+
+        <!-- Comparison Result Card -->
+        <div id="comparisonResultBox" style="display: none;"></div>
+      </section>
+
+      <!-- ================= 4. SEARCH DATABASE TAB ================= -->
+      <section id="tabSearch" class="tab-content">
+        <h2 class="section-title">Ingredient Encyclopedia</h2>
+        <p class="section-desc">Lookup individual chemical compounds, comedogenic scores, and safety ratings.</p>
+
+        <div style="position: relative; margin-bottom: 16px;">
+          <input type="text" id="searchDbInput" placeholder="Search ingredient (e.g. Niacinamide, Retinol, SLS)..." style="width: 100%; padding: 12px 14px 12px 38px; border: 1px solid #cbd5e1; border-radius: var(--radius-md); font-size: 0.85rem;">
+          <i data-lucide="search" style="position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; color: var(--slate-400);"></i>
+        </div>
+
+        <div id="searchResultsList"></div>
+      </section>
+
+      <!-- ================= 5. PROFILE & ALLERGENS TAB ================= -->
+      <section id="tabProfile" class="tab-content">
+        <h2 class="section-title">My Safety Profile</h2>
+        <p class="section-desc">TrustLens AI tailors hazard deductions and warnings based on your health persona.</p>
+
+        <!-- Persona Selection -->
+        <div class="manual-input-card" style="margin-bottom: 18px;">
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--dark); margin-bottom: 10px;">Select Safety Persona</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;" id="personaOptions">
+            
+            <label style="display: flex; align-items: center; gap: 12px; font-size: 0.82rem; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; cursor: pointer;">
+              <input type="radio" name="userPersona" value="general" checked>
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #ecfdf5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i data-lucide="leaf" style="color: #10b981; width: 18px; height: 18px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <strong>General Consumer</strong>
+                <div style="font-size: 0.72rem; color: var(--slate-500); margin-top: 2px;">Standard EWG hazard scoring and clean cosmetic evaluation.</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; font-size: 0.82rem; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; cursor: pointer;">
+              <input type="radio" name="userPersona" value="baby">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #fdf2f8; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i data-lucide="heart" style="color: #ec4899; width: 18px; height: 18px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <strong>Parents &amp; Baby Care</strong>
+                <div style="font-size: 0.72rem; color: var(--slate-500); margin-top: 2px;">Strictly flags endocrine disruptors, phenoxyethanol, sulfates, and fragrances.</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; font-size: 0.82rem; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; cursor: pointer;">
+              <input type="radio" name="userPersona" value="skincare">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i data-lucide="sparkles" style="color: #3b82f6; width: 18px; height: 18px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <strong>Acne-Prone &amp; Sensitive Skin</strong>
+                <div style="font-size: 0.72rem; color: var(--slate-500); margin-top: 2px;">Highlights comedogenic pore-cloggers (scale 3-5), drying alcohols, and irritants.</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; font-size: 0.82rem; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; cursor: pointer;">
+              <input type="radio" name="userPersona" value="pregnancy">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #f5f3ff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i data-lucide="shield-alert" style="color: #8b5cf6; width: 18px; height: 18px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <strong>Pregnancy &amp; Nursing Safe</strong>
+                <div style="font-size: 0.72rem; color: var(--slate-500); margin-top: 2px;">Blocks retinoids, high BHA, hydroquinone, and systemic chemical UV filters.</div>
+              </div>
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; font-size: 0.82rem; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; cursor: pointer;">
+              <input type="radio" name="userPersona" value="fitness">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #fffbeb; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i data-lucide="activity" style="color: #f59e0b; width: 18px; height: 18px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <strong>Fitness &amp; Clean Supplements</strong>
+                <div style="font-size: 0.72rem; color: var(--slate-500); margin-top: 2px;">Detects artificial sweeteners (sucralose, ace-K), titanium dioxide, and fillers.</div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Custom Allergen Shield -->
+        <div class="manual-input-card">
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--dark); margin-bottom: 6px;">Personal Allergen Shield</h4>
+          <p style="font-size: 0.75rem; color: var(--slate-500); margin-bottom: 10px;">Select or add specific ingredients you are allergic to. TrustLens AI will trigger high-priority alerts.</p>
+          
+          <div id="allergenChipsContainer" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;"></div>
+
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="newAllergenInput" placeholder="Add custom allergen (e.g. Peanut, Soy, Sulfate)" style="flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem;">
+            <button id="btnAddAllergen" class="btn-scan-action btn-primary-action" style="padding: 8px 14px;">Add</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav-bar">
+      <button class="nav-item active" data-tab="tabHome">
+        <i data-lucide="home" style="width: 20px; height: 20px;"></i>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="tabCompare">
+        <i data-lucide="scale" style="width: 20px; height: 20px;"></i>
+        <span>Compare</span>
+      </button>
+      <button class="nav-center-scan-btn" data-tab="tabScanner" title="Instant Scan">
+        <i data-lucide="scan" style="width: 24px; height: 24px;"></i>
+      </button>
+      <button class="nav-item" data-tab="tabSearch">
+        <i data-lucide="search" style="width: 20px; height: 20px;"></i>
+        <span>Lookup</span>
+      </button>
+      <button class="nav-item" data-tab="tabProfile">
+        <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Fullscreen Analysis Report Modal -->
+    <div class="report-overlay" id="reportOverlay">
+      <div class="report-modal">
+        <div class="report-header-bar">
+          <div>
+            <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--dark);" id="modalProductName">Product Analysis</h3>
+            <span style="font-size: 0.72rem; color: var(--slate-500);" id="modalTimestamp">Just now</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="report-close-btn" id="modalPrintBtn" title="Export / Print Report">
+              <i data-lucide="printer" style="width: 16px; height: 16px; color: var(--slate-600);"></i>
+            </button>
+            <button class="report-close-btn" id="modalCloseBtn">
+              <i data-lucide="x" style="width: 16px; height: 16px; color: var(--slate-600);"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="report-scroll-body" id="modalReportContent">
+          <!-- Dynamically populated via report renderer -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay with Spinner -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p style="font-size: 0.85rem; font-weight: 600;" id="loadingText">Analyzing ingredients...</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

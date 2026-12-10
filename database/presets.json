@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cerave-moisturizing-cream",
+    "name": "CeraVe Moisturizing Cream",
+    "brand": "CeraVe",
+    "category": "Skincare",
+    "icon": "droplets",
+    "badge": "Barrier Repair",
+    "ingredientsText": "Aqua / Water, Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin"
+  },
+  {
+    "id": "ordinary-niacinamide",
+    "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+    "brand": "The Ordinary",
+    "category": "Skincare",
+    "icon": "sparkles",
+    "badge": "Active Serum",
+    "ingredientsText": "Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin"
+  },
+  {
+    "id": "johnsons-baby-shampoo",
+    "name": "Johnson's Baby Gentle Wash & Shampoo",
+    "brand": "Johnson & Johnson",
+    "category": "Baby Care",
+    "icon": "heart",
+    "badge": "Baby Care",
+    "ingredientsText": "Water, Cocamidopropyl Betaine, PEG-80 Sorbitan Laurate, Glycerin, PEG-150 Pentaerythrityl Tetrastearate, PPG-2 Hydroxyethyl Cocamide, Phenoxyethanol, Sodium Benzoate, Fragrance, Citric Acid, Ethylhexylglycerin"
+  },
+  {
+    "id": "harsh-chemical-sunscreen",
+    "name": "Vintage Chemical Sunscreen SPF 50",
+    "brand": "SunBlock Pro",
+    "category": "Sunscreen",
+    "icon": "sun",
+    "badge": "High Chemical",
+    "ingredientsText": "Water, Oxybenzone, Octinoxate, Alcohol Denat, Homosalate, Octisalate, Avobenzone, Fragrance / Parfum, Propylparaben, Methylparaben, BHT, Disodium EDTA"
+  },
+  {
+    "id": "on-gold-standard-whey",
+    "name": "Gold Standard 100% Whey Protein",
+    "brand": "Optimum Nutrition",
+    "category": "Fitness Supplements",
+    "icon": "activity",
+    "badge": "Sports Protein",
+    "ingredientsText": "Protein Blend (Whey Protein Isolate, Whey Protein Concentrate, Hydrolyzed Whey Protein), Cocoa Powder, Natural and Artificial Flavors, Sunflower Lecithin, Acesulfame Potassium, Sucralose, Aminogen, Lactase"
+  },
+  {
+    "id": "acne-pore-clogging-cream",
+    "name": "Heavy Coconut Night Balm (Comedogenic)",
+    "brand": "Luxe Botanicals",
+    "category": "Skincare",
+    "icon": "alert-triangle",
+    "badge": "Pore Clogger",
+    "ingredientsText": "Aqua, Cocos Nucifera (Coconut Oil), Isopropyl Myristate, Ethylhexyl Palmitate, Butyrospermum Parkii, Fragrance, Linalool, Limonene, Methylparaben"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "appId": "ai.trustlens.app",
+  "appName": "TrustLens AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
